@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>روتين العناية المقترح - Evalyzer</title>
+    <meta name="description" content="استكشف روتين العناية بالبشرة المقترح لك من خبراء إيفا.">
+    <link rel="icon" href="/images/evalyzer_icon_only-removebg-preview.png" type="image/x-icon" />
+
+    <!-- Fonts and Libraries -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs/qrcode.min.js"></script>
+
+    <style>
+        /* Your Professional Styles (with RTL adjustments) */
+        body {
+            margin: 0; font-family: 'Cairo', sans-serif; background-color: #f4f6f9;
+            display: flex; flex-direction: column; align-items: center; padding-bottom: 40px; line-height: 1.6;
+        }
+        .header {
+            background-color: #ffffff; display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px; height: 80px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            width: 100%; box-sizing: border-box; flex-wrap: wrap;
+        }
+        .logo img { width: 80px; height: auto; }
+        .header-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .header-links a { color: #222; text-decoration: none; border-radius: 12px; padding: 10px 16px; font-weight: 700; transition: all 0.3s ease; }
+        .header-links a:hover, .header-links a.current-page { background-color: blueviolet; color: white; }
+        
+        /* Routine Container */
+        .routine-container {
+            background: white; padding: 35px 40px; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07); width: 90%;
+            max-width: 850px; border: 1px solid #e8eaed; margin-top: 30px;
+        }
+        .routine-container h2 {
+             text-align: center; color: #202124; margin: 0 0 35px 0;
+             padding-bottom: 15px; border-bottom: 2px solid blueviolet;
+             font-size: 1.8em; font-weight: 700;
+         }
+        
+        /* Product Card */
+        .product-card {
+            background-color: #ffffff; border: 1px solid #dfe1e5; border-radius: 12px;
+            padding: 20px; margin-bottom: 25px; display: flex; flex-direction: row-reverse; /* For RTL */
+            gap: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .product-card:hover { box-shadow: 0 6px 12px rgba(0,0,0,0.1); transform: translateY(-3px); }
+        .product-card img {
+            width: 120px; height: 120px; object-fit: contain; border-radius: 8px;
+            flex-shrink: 0; background-color: #f8f9fa; padding: 5px; border: 1px solid #f1f3f4;
+        }
+        .product-details { flex-grow: 1; }
+        .product-details h4 { margin: 0 0 12px 0; font-size: 1.25em; font-weight: 700; color: #333; }
+        .product-reason { background-color: #f8f0ff; padding: 10px 15px; border-right: 3px solid blueviolet; border-radius: 0 4px 4px 0; } /* For RTL */
+        .product-reason strong { color: #333; font-size: 1.05em; }
+        .product-reason p { font-size: 1em; color: #333; margin: 5px 0 0 0; }
+        
+        /* Message for no routine */
+        #no-routine-message {
+            text-align: center; color: #5f6368; padding: 40px 20px;
+            background-color: #f8f9fa; border: 1px dashed #dfe1e5; border-radius: 8px;
+            display: none; /* Hidden by default */
+        }
+        #no-routine-message a { color: blueviolet; text-decoration: none; font-weight: 700; }
+        #no-routine-message a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <a href="index.html"><img src="images/EvaLogo.png" alt="Eva Logo"></a>
+        </div>
+        <div class="header-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="About.html">عن إيفا</a>
+            <a href="Analyze-my-skin.html" class="current-page">حللي بشرتي</a>
+            <a href="Sustainability.html">الاستدامة</a>
+        </div>
+        <div id="user-container">
+            <!-- Auth.js will handle this section -->
+        </div>
+    </div>
+
+    <div class="routine-container">
+        <h2>روتين العناية المقترح لكِ</h2>
+
+        <div id="routineList">
+            <!-- سيتم حقن بطاقات المنتجات هنا عبر الجافاسكريبت -->
+        </div>
+
+        <div id="no-routine-message">
+            <h3>لم يتم العثور على روتين!</h3>
+            <p>
+                يبدو أنك وصلت إلى هذه الصفحة مباشرة. للحصول على روتين مخصص، يرجى
+                <a href="Enalyze-my-skin.html">البدء بعملية التحليل أولاً</a>.
+            </p>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // **[تعديل رئيسي]** الاعتماد الكامل على sessionStorage
+            const routineListContainer = document.getElementById('routineList');
+            const noRoutineMessage = document.getElementById('no-routine-message');
+
+            // 1. محاولة قراءة الروتين من sessionStorage
+            const recommendedRoutineString = sessionStorage.getItem('recommendedRoutine');
+            
+            if (recommendedRoutineString) {
+                try {
+                    const routine = JSON.parse(recommendedRoutineString);
+                    // 2. إذا وجدنا الروتين، نعرضه
+                    if (routine && routine.length > 0) {
+                        displayRoutine(routine);
+                    } else {
+                        throw new Error("Routine data is empty.");
+                    }
+                } catch (error) {
+                    console.error("Failed to parse or display routine:", error);
+                    showNoRoutineMessage();
+                }
+            } else {
+                // 3. إذا لم نجد أي شيء، نعرض رسالة الخطأ
+                console.log("No recommended routine found in sessionStorage.");
+                showNoRoutineMessage();
+            }
+        });
+
+        /**
+         * دالة لإنشاء بطاقة منتج واحدة
+         * @param {object} product - كائن المنتج (step, product, reason)
+         * @returns {HTMLElement} - عنصر HTML لبطاقة المنتج
+         */
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            
+            // يمكنك إضافة صور للمنتجات هنا إذا أردت
+            // const img = document.createElement('img');
+            // img.src = getProductImage(product.product); // دالة مساعدة لجلب الصورة
+            // card.appendChild(img);
+
+            const detailsDiv = document.createElement('div');
+            detailsDiv.className = 'product-details';
+            detailsDiv.innerHTML = `
+                <h4>${product.step || 'Product'}</h4>
+                <div class="product-reason">
+                    <strong>${product.product || 'N/A'}</strong>
+                    <p>${product.reason || 'Recommended for your skin needs.'}</p>
+                </div>
+            `;
+            card.appendChild(detailsDiv);
+            return card;
+        }
+
+        /**
+         * دالة لعرض الروتين بالكامل على الصفحة
+         * @param {Array} routine - مصفوفة من المنتجات في الروتين
+         */
+        function displayRoutine(routine) {
+            const routineListContainer = document.getElementById('routineList');
+            routineListContainer.innerHTML = ''; // تنظيف القائمة قبل الإضافة
+
+            routine.forEach(product => {
+                const productCard = createProductCard(product);
+                routineListContainer.appendChild(productCard);
+            });
+        }
+        
+        /**
+         * دالة لإظهار رسالة عدم وجود روتين
+         */
+        function showNoRoutineMessage() {
+            document.getElementById('routineList').style.display = 'none';
+            document.getElementById('no-routine-message').style.display = 'block';
+        }
+
+    </script>
+</body>
+</html>

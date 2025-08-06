@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Evalyzer</title>
+       <link rel="icon" href="/images/evalyzer_icon_only-removebg-preview.png" type="image/x-icon" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #C3D5CC;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+    }
+    .login-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .login-container input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .login-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: blueviolet;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s, opacity 0.3s;
+      margin-top: 10px;
+    }
+    .login-container button:hover {
+      background-color: #7a4bb7;
+    }
+    .login-container button:disabled {
+      background-color: #9c88b2;
+      cursor: not-allowed;
+    }
+    .login-container a {
+      display: block;
+      margin-top: 15px;
+      color: blueviolet;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .error-message {
+      color: #e63946;
+      font-size: 14px;
+      margin-bottom: 10px;
+      min-height: 1.2em;
+      text-align: left;
+      display: none; /* Hidden by default */
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm" novalidate>
+      <input type="email" id="email" name="email" placeholder="Email" required />
+      <input type="password" id="password" name="password" placeholder="Password" required />
+      
+      <!-- Unified error message container -->
+      <div id="formError" class="error-message"></div>
+      
+      <button type="submit" id="submitButton">Login</button>
+    </form>
+    <a href="register.html">Don't have an account? <strong>Create one</strong></a>
+  </div> 
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const submitButton = document.getElementById('submitButton');
+    const formError = document.getElementById('formError');
+
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // UX Improvement: Disable button and show loading text
+        submitButton.disabled = true;
+        submitButton.textContent = 'Logging in...';
+        formError.style.display = 'none'; // Hide old error
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+
+        // Helper function to display errors and re-enable the button
+        const displayError = (message) => {
+            formError.textContent = message;
+            formError.style.display = 'block';
+            submitButton.disabled = false;
+            submitButton.textContent = 'Login';
+        };
+
+        // Client-side validation
+        if (!email || !password) {
+            return displayError('Please enter both email and password.');
+        }
+
+        try {
+            // Dynamic URL: works on any network
+            const apiUrl = `${window.location.origin}/login`;
+
+            const res = await fetch(apiUrl, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password }),
+            });
+
+            const data = await res.json();
+            
+            // Check server response
+            if (res.ok && data.success && data.token) {
+                // Store token and user info from server
+                localStorage.setItem("authToken", data.token);
+                localStorage.setItem("userName", data.userName); 
+                window.location.href = "index.html"; // Redirect to main page
+            } else {
+                // Display error message from server
+                displayError(data.message || "Login failed. Please check your credentials.");
+            }
+        } catch (err) {
+            console.error("Fetch request failed:", err);
+            displayError("Cannot connect to the server. Please try again later.");
+        }
+    });
+</script>
+</body>
+</html>

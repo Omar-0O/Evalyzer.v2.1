@@ -1,0 +1,104 @@
+<!--About.html--> 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Eva Cosmetics - Evalyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+         <link rel="icon" href="/images/evalyzer_icon_only-removebg-preview.png" type="image/x-icon" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Roboto', sans-serif; background-color: #C3D5CC; display: flex; flex-direction: column; align-items: center; padding-bottom: 40px; line-height: 1.7; }
+        .header { background-color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; height: 80px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); flex-wrap: wrap; width: 100%; box-sizing: border-box; }
+        .logo img { width: 80px; height: auto; }
+        .header-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .header-links a { color: #222; text-decoration: none; border-radius: 12px; padding: 10px 16px; font-weight: 500; transition: all 0.3s ease; }
+        .header-links a:hover { background-color: blueviolet; color: white; }
+        .header-links a.active-link { background-color: #f0eafa; color: blueviolet; font-weight: bold; }
+        .login-btn { display: inline-block; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; transition: transform 0.3s ease-in-out; }
+        .login-btn img { width: 100%; height: 100%; border-radius: 50%; }
+        .login-btn:hover { transform: scale(1.1); }
+        .content-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); width: 90%; max-width: 800px; margin-top: 40px; }
+        .content-container h2 { text-align: center; color: #333; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid blueviolet; font-size: 1.8em; }
+        .content-section { margin-bottom: 30px; }
+        .content-section h3 { font-size: 1.4em; color: #333; margin-bottom: 15px; border-left: 4px solid blueviolet; padding-left: 10px; }
+        .content-section p { font-size: 1.05em; color: #555; margin-bottom: 15px; }
+        .content-section ul { list-style: disc; margin-left: 20px; padding-left: 0; }
+        .content-section li { margin-bottom: 10px; font-size: 1.05em; color: #555; }
+        .content-section strong { font-weight: bold; color: #333; }
+        .content-image { display: block; max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .quote { border-left: 5px solid #eee; padding-left: 20px; margin: 25px 0; font-style: italic; color: #777; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="logo">
+            <a href="index.html"><img src="images/EvaLogo.png" alt="Logo"></a>
+        </div>
+        <div class="header-links">
+            <a href="index.html">Home</a>
+            <a href="About.html" class="active-link">About Eva</a> 
+            <a href="Enalyze-my-skin.html">Analyze</a>
+            <a href="challange.html">Our Challenge</a>
+            <a href="Sustainability.html">Sustainability</a>
+        </div>
+        <div id="user-container" class="login-container">
+            <a href="login.html" id="login-btn" class="login-btn">
+                <img src="images/pngtree-avatar-icon-profile-icon-member-login-vector-isolated-png-image_1978396.jpg" alt="User Profile">
+            </a>
+            <div id="welcome-section" style="display: none; align-items: center; gap: 15px;">
+                <span id="welcome-message" style="font-weight: bold; color: #333; font-size: 16px;"></span>
+                <button id="logout-btn" style="padding: 8px 12px; border: none; background-color: blueviolet; color: white; border-radius: 8px; cursor: pointer; font-weight: bold;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-container">
+        <h2>About Eva Cosmetics</h2>
+        <div class="content-section">
+            <img src="images/EvaBanner.png" alt="Attractive banner image for Eva Cosmetics" class="content-image">
+            <p>Welcome to Eva Cosmetics, where science meets nature to bring you effective and accessible skincare and beauty solutions. We believe everyone deserves to feel confident and beautiful in their own skin.</p>
+            <p>For over two decades, Eva has been dedicated to developing innovative products formulated with high-quality ingredients, tailored to the specific needs of our diverse customer base.</p>
+        </div>
+        <div class="content-section">
+            <h3>Our Mission</h3>
+            <p>Our mission is to empower individuals by providing trusted, effective, and affordable beauty products that enhance natural beauty and promote skin health. We strive to combine the best of scientific research with the power of natural ingredients.</p>
+            <h3>Our Vision</h3>
+            <p>We envision a world where high-quality skincare is accessible to all, contributing to individual well-being and confidence, while respecting our planet and its resources.</p>
+        </div>
+         <div class="content-section">
+             <h3>Our Core Values</h3>
+            <ul>
+                 <li><strong>Efficacy:</strong> We create products that deliver visible results, backed by research and careful formulation.</li>
+                 <li><strong>Quality:</strong> We use carefully selected ingredients and maintain high standards throughout our production process.</li>
+                 <li><strong>Accessibility:</strong> We believe effective beauty care should be within reach for everyone.</li>
+                 <li><strong>Trust:</strong> We build relationships with our customers based on transparency and reliability.</li>
+                 <li><strong>Innovation:</strong> We continuously explore new ingredients and technologies to improve our offerings.</li>
+                 <li><strong>Responsibility:</strong> We are committed to ethical practices and striving for greater sustainability.</li>
+             </ul>
+        </div>
+         <div class="content-section">
+            <h3>The Eva Difference</h3>
+             <p>What sets Eva apart is our deep understanding of local skin types and environmental factors, or our unique blend of traditional knowledge and modern science. We focus on specific natural ingredients like Aloe Vera and Glycerin across our product lines.</p>
+            <div class="quote">
+                 "Beauty is not about perfection, it's about feeling comfortable and confident in your skin. That's the feeling we aim to inspire with every Eva product."
+             </div>
+            <p>Our dedication extends beyond products. With tools like the <strong style="color:blueviolet;">Evalyzer app</strong>, we aim to provide personalized guidance, making it easier than ever to discover the perfect Eva routine for you.</p>
+             <img src="images/Various-Eva-products.jpg" alt="Showcase of various Eva products" class="content-image">
+         </div>
+        <div class="content-section" style="text-align: center;">
+            <h3>Join the Eva Family</h3>
+            <p>Explore our range of products, discover your personalized routine with the Evalyzer app, and start your journey to healthier, more radiant skin today!</p>
+        </div>
+    </div>
+
+    <!-- ======================= تم تصحيح المسار هنا ======================= -->
+    <script src="auth.js"></script>
+    <!-- ================================================================= -->
+
+</body>
+</html>

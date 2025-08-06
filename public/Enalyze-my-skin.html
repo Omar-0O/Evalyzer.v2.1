@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze My Skin - Instructions</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+     <link rel="icon" href="/images/evalyzer_icon_only-removebg-preview.png" type="image/x-icon" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #C3D5CC;
+        }
+
+        /* === Header (Standardized) === */
+        .header {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 80px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .logo img {
+            width: 80px;
+            height: auto;
+        }
+
+        .header-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-links a {
+            color: #222;
+            text-decoration: none;
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .header-links a:hover {
+            background-color: blueviolet;
+            color: white;
+        }
+        
+        .header-links a.active-link {
+            background-color: #f0eafa;
+            color: blueviolet;
+            font-weight: bold;
+        }
+
+        .login-btn {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .login-btn img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.1);
+        }
+    
+        /* === Popup Styles === */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        .popup h2 {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* === Routine Selection Styles === */
+        .routine-selection {
+            display: block;
+        }
+
+        .routine-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .routine-option {
+            display: flex;
+            align-items: center;
+            background-color: #F3F3F3;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .routine-option:hover {
+            background-color: #E8E8E8;
+            border-color: blueviolet;
+        }
+
+        .routine-option.selected {
+            background-color: #f0eafa;
+            border-color: blueviolet;
+        }
+
+        .routine-option img {
+            width: 40px;
+            height: 40px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .routine-text {
+            text-align: left;
+        }
+
+        .routine-text h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .routine-text p {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .continue-btn {
+            background-color: blueviolet;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 15px;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .continue-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .continue-btn:hover.active {
+            background-color: #7a4bb7;
+        }
+
+        /* === Instructions Styles === */
+        .instructions-section {
+            display: none;
+        }
+
+        .instructions {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .instruction-item {
+            display: flex;
+            align-items: center;
+            background-color: #F3F3F3;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .instruction-item img {
+            width: 25px;
+            height: 25px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .get-started-btn {
+            background-color: blueviolet;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .get-started-btn:hover {
+            background-color: #7a4bb7;
+        }
+
+        .back-btn {
+            background-color: #6c757d;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-right: 10px;
+        }
+
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <a href="index.html"><img src="images/EvaLogo.png" alt="Logo"></a>
+        </div>
+        <div class="header-links">
+            <a href="index.html">Home</a>
+            <a href="About.html">About Eva</a>
+            <a href="Enalyze-my-skin.html" class="active-link">Analyze</a>
+            <a href="challange.html">Our Challenge</a>
+            <a href="Sustainability.html">Sustainability</a>
+        </div>
+        <div id="user-container" class="login-container">
+            <a href="login.html" id="login-btn" class="login-btn">
+                <img src="https://png.pngtree.com/png-vector/20191110/ourmid/pngtree-avatar-icon-profile-icon-member-login-vector-isolated-png-image_1978396.jpg" alt="User Profile">
+            </a>
+            <div id="welcome-section" style="display: none; align-items: center; gap: 15px;">
+                <span id="welcome-message" style="font-weight: bold; color: #333; font-size: 16px;"></span>
+                <button id="logout-btn" style="padding: 8px 12px; border: none; background-color: blueviolet; color: white; border-radius: 8px; cursor: pointer; font-weight: bold;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Popup -->
+    <div class="overlay" id="overlay">
+        <div class="popup">
+            <!-- Routine Selection Section -->
+            <div class="routine-selection" id="routine-selection">
+                <h2>Choose Your Analysis Type</h2>
+                <p><strong>What would you like to analyze today?</strong></p>
+                
+                <div class="routine-options">
+                    <div class="routine-option" data-routine="skin">
+                        <img src="images/Skin.png" alt="Skin Routine">
+                        <div class="routine-text">
+                            <h3>Skin Routine</h3>
+                            <p>Analyze your skin condition and get personalized skincare recommendations</p>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-option" data-routine="hair">
+                        <img src="images/Hairicon.png" alt="Hair Routine">
+                        <div class="routine-text">
+                            <h3>Hair Routine</h3>
+                            <p>Assess your hair health and receive tailored hair care suggestions</p>
+                        </div>
+                    </div>
+                </div>
+               
+                <button class="continue-btn" id="continue-btn">Continue</button>
+            </div>
+
+            <!-- Instructions Section -->
+            <div class="instructions-section" id="instructions-section">
+                <h2 id="instructions-title">Get Ready to Start Analysis</h2>
+                <p><strong>INSTRUCTIONS</strong></p>
+                <div class="instructions" id="instructions-content">
+                    <!-- Instructions will be populated by JavaScript -->
+                </div>
+                <div>
+                    <button class="back-btn" id="back-btn">Back</button>
+                    <a href="analysis-camera.html" class="get-started-btn" id="get-started-btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script>
+        let selectedRoutine = null;
+
+        // Instructions data
+        const instructionsData = {
+            skin: {
+                title: "Get Ready to Start Skin Analysis",
+                instructions: [
+                    {
+                        icon: "https://cdn-icons-png.flaticon.com/512/4033/4033918.png",
+                        text: "Testing with no-makeup will get more accurate results."
+                    },
+                    {
+                        icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV7JUtmCdvraTFmx7QsD0n6SGUOVLRSn09yg&s",
+                        text: "Make sure that you're in a well-lighted environment."
+                    },
+                    {
+                        icon: "images/ToffGlasses-removebg-preview.png",
+                        text: "Take off your glasses and ensure there's no bangs on your forehead."
+                    },
+                    {
+                        icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRIdXnX-LfP7NyfWiSJAgzIyt6Qi0__wstA&s",
+                        text: "Looking straight to the camera and keep your face in the circle."
+                    }
+                ]
+            },
+            hair: {
+                title: "Get Ready to Start Hair Analysis",
+                instructions: [
+                    {
+                        icon: "https://cdn-icons-png.flaticon.com/512/3135/3135823.png",
+                        text: "Make sure your hair is clean and styled naturally for best results."
+                    },
+                    {
+                        icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSV7JUtmCdvraTFmx7QsD0n6SGUOVLRSn09yg&s",
+                        text: "Ensure you're in a well-lighted environment with natural lighting if possible."
+                    },
+                    {
+                        icon: "https://cdn-icons-png.flaticon.com/512/1584/1584808.png",
+                        text: "Remove any hair accessories like clips, bands, or hats."
+                    },
+                    {
+                        icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwRIdXnX-LfP7NyfWiSJAgzIyt6Qi0__wstA&s",
+                        text: "Position yourself so your hair is clearly visible and keep your head centered."
+                    }
+                ]
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('authToken');
+            
+            // Check if user is logged in
+            if (!token) {
+                alert('You must be logged in to analyze your skin. Redirecting to login page...');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Handle routine selection
+            const routineOptions = document.querySelectorAll('.routine-option');
+            const continueBtn = document.getElementById('continue-btn');
+            
+            routineOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    // Remove selected class from all options
+                    routineOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    option.classList.add('selected');
+                    
+                    // Store selected routine
+                    selectedRoutine = option.dataset.routine;
+                    
+                    // Enable continue button
+                    continueBtn.classList.add('active');
+                });
+            });
+
+            // Handle continue button
+            continueBtn.addEventListener('click', () => {
+                if (selectedRoutine) {
+                    showInstructions(selectedRoutine);
+                }
+            });
+
+            // Handle back button
+            document.getElementById('back-btn').addEventListener('click', () => {
+                showRoutineSelection();
+            });
+        });
+
+        function showInstructions(routineType) {
+            const routineSelection = document.getElementById('routine-selection');
+            const instructionsSection = document.getElementById('instructions-section');
+            const instructionsTitle = document.getElementById('instructions-title');
+            const instructionsContent = document.getElementById('instructions-content');
+            const getStartedBtn = document.getElementById('get-started-btn');
+
+            // Hide routine selection and show instructions
+            routineSelection.style.display = 'none';
+            instructionsSection.style.display = 'block';
+
+            // Update instructions based on selected routine
+            const data = instructionsData[routineType];
+            instructionsTitle.textContent = data.title;
+
+            // Clear and populate instructions
+            instructionsContent.innerHTML = '';
+            data.instructions.forEach(instruction => {
+                const instructionItem = document.createElement('div');
+                instructionItem.className = 'instruction-item';
+                instructionItem.innerHTML = `
+                    <img src="${instruction.icon}" alt="Instruction Icon">
+                    ${instruction.text}
+                `;
+                instructionsContent.appendChild(instructionItem);
+            });
+
+            // Update the link based on routine type
+            if (routineType === 'hair') {
+                getStartedBtn.href = 'hair-analysis-camera.html'; // Link to hair analysis page
+            } else {
+                getStartedBtn.href = 'analysis-camera.html'; // Link to skin analysis page
+            }
+        }
+
+        function showRoutineSelection() {
+            const routineSelection = document.getElementById('routine-selection');
+            const instructionsSection = document.getElementById('instructions-section');
+
+            // Show routine selection and hide instructions
+            routineSelection.style.display = 'block';
+            instructionsSection.style.display = 'none';
+
+            // Reset selection
+            selectedRoutine = null;
+            document.querySelectorAll('.routine-option').forEach(opt => opt.classList.remove('selected'));
+            document.getElementById('continue-btn').classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>

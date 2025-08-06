@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - Evalyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+      <link rel="icon" href="/images/evalyzer_icon_only-removebg-preview.png" type="image/x-icon" />
+ <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #C3D5CC;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .register-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+    }
+    .register-container h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .register-container input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .register-container button {
+      width: 100%;
+      padding: 12px;
+      background-color: blueviolet;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s, opacity 0.3s;
+      margin-top: 10px;
+    }
+    .register-container button:hover {
+      background-color: #7a4bb7;
+    }
+    .register-container button:disabled {
+        background-color: #9e8fb7;
+        cursor: not-allowed;
+    }
+    .register-container a {
+      display: block;
+      margin-top: 15px;
+      color: blueviolet;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .register-container a:hover {
+      text-decoration: underline;
+    }
+    .error-message {
+      color: #e63946;
+      font-size: 14px;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      min-height: 1em;
+      display: none; /* Starts hidden */
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container">
+    <h2>Create Account</h2>
+    <form id="registerForm" novalidate>
+      <input type="text" id="name" name="name" placeholder="Full Name" required />
+      <input type="email" id="email" name="email" placeholder="Email Address" required />
+      <input type="password" id="password" name="password" placeholder="Password (min. 8 characters)" required />
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required />
+      
+      <div id="formError" class="error-message"></div>
+      
+      <button type="submit" id="submitButton">Register</button>
+    </form>
+    <a href="login.html">Already have an account? <strong>Log in</strong></a>
+  </div>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const submitButton = document.getElementById("submitButton");
+    const formError = document.getElementById("formError");
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // UX Improvement: Disable button and show loading text
+      submitButton.disabled = true;
+      submitButton.textContent = "Registering...";
+      
+      // Hide previous error message on new submission
+      formError.style.display = 'none';
+      formError.textContent = '';
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      // Helper function to display errors and re-enable the button
+      const displayError = (message) => {
+          formError.textContent = message;
+          formError.style.display = 'block';
+          submitButton.disabled = false;
+          submitButton.textContent = "Register";
+      };
+
+      // Client-side validation
+      if (!name) {
+        return displayError("Please enter your full name.");
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return displayError("Please enter a valid email address.");
+      }
+      if (password.length < 8) {
+        return displayError("Password must be at least 8 characters long.");
+      }
+      if (password !== confirmPassword) {
+        return displayError("Passwords do not match.");
+      }
+      
+      try {
+        // Dynamic URL: Uses the same origin the page is loaded from
+        const apiUrl = `${window.location.origin}/register`;
+        
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert("Account created successfully! You will now be redirected to the login page.");
+          window.location.href = "login.html";
+        } else {
+          // Display error message from the server
+          displayError(data.message || "Registration failed. Please try again.");
+        }
+      } catch (error) {
+        console.error("Registration fetch error:", error);
+        displayError("Unable to connect to the server. Please check your connection and try again later.");
+      }
+    });
+  </script>
+</body>
+</html>

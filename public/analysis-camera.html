@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Skin Analysis - Evalyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="/images/evalyzer_icon_only-removebg-preview.png" type="image/x-icon" />
+
+    <style>
+        /* Your CSS is great, no changes needed here */
+        body { margin: 0; font-family: 'Roboto', sans-serif; background-color: #f4f6f5; display: flex; flex-direction: column; align-items: center; padding-bottom: 50px; }
+        .header { background-color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; height: 80px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); width: 100%; box-sizing: border-box; flex-wrap: wrap; }
+        .logo img { width: 80px; height: auto; }
+        .header-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .header-links a { color: #222; text-decoration: none; border-radius: 12px; padding: 10px 16px; font-weight: 500; transition: all 0.3s ease; }
+        .header-links a:hover { background-color: blueviolet; color: white; }
+        .header-links a.active-link { background-color: #f0eafa; color: blueviolet; font-weight: bold; }
+        .login-container { display: flex; align-items: center; }
+        .login-btn { display: inline-block; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; transition: transform 0.3s ease-in-out; }
+        .login-btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .login-btn:hover { transform: scale(1.1); }
+        #welcome-section { display: none; align-items: center; gap: 15px; }
+        #welcome-message { font-weight: bold; color: #333; font-size: 16px; }
+        #logout-btn { padding: 8px 12px; border: none; background-color: blueviolet; color: white; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background-color 0.3s ease; }
+        #logout-btn:hover { background-color: #7a4bb7; }
+        .container { display: flex; align-items: flex-start; justify-content: center; gap: 60px; margin-top: 50px; background: white; padding: 40px; border-radius: 15px; box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08); flex-wrap: wrap; width: 90%; max-width: 900px; }
+        .text-section { max-width: 350px; flex: 1; min-width: 300px; }
+        .title { font-size: 2em; font-weight: 700; color: #333; }
+        .description { font-size: 1.1em; margin: 15px 0; color: #555; line-height: 1.6; }
+        .steps ul { margin: 20px 0 0 0; padding-left: 20px; text-align: left; }
+        .steps li { margin-bottom: 10px; }
+        .camera-section { display: flex; flex-direction: column; align-items: center; gap: 20px; flex: 1; min-width: 300px; }
+        .camera-frame { width: 300px; height: 300px; background: #E0E0E0; border-radius: 15px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border: 2px solid #ddd; }
+        video, #canvasElement, #capturedImage { width: 100%; height: 100%; object-fit: cover; }
+        #canvasElement, #capturedImage { display: none; }
+        .face-guide { position: absolute; width: 65%; height: 65%; border: 3px solid blueviolet; border-radius: 50%; opacity: 0.6; pointer-events: none; }
+        .controls-container { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+        .btn { padding: 14px 20px; font-size: 16px; font-weight: bold; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-primary { background-color: blueviolet; color: white; }
+        .btn-primary:hover:not(:disabled) { background-color: #7a4bb7; }
+        .btn-secondary { background-color: #f0eafa; color: blueviolet; border: 2px solid blueviolet; text-decoration: none; text-align: center; }
+        .btn-secondary:hover { background-color: blueviolet; color: white; }
+        .btn:disabled { background-color: #cccccc; color: #666666; cursor: not-allowed; border-color: #cccccc; }
+        .terms-container { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.9em; color: #666; }
+        .terms-container input { cursor: pointer; }
+        #userInfoMessage { font-size: 0.9em; text-align: center; min-height: 1.2em; font-weight: 500; }
+        .loader { width: 18px; height: 18px; border: 2px solid #fff; border-bottom-color: transparent; border-radius: 50%; display: none; animation: rotation 1s linear infinite; }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <!-- Header (No Changes) -->
+    <div class="header">
+        <div class="logo"><a href="index.html"><img src="images/EvaLogo.png" alt="Logo"></a></div>
+        <div class="header-links">
+            <a href="index.html">Home</a><a href="About.html">About Eva</a><a href="Analyze-my-skin.html" class="active-link">Analyze My Skin</a><a href="challange.html">Our Challenge</a><a href="Sustainability.html">Sustainability</a>
+        </div>
+        <div id="user-container" class="login-container">
+            <a href="login.html" id="login-btn" class="login-btn"><img src="images/pngtree-avatar-icon-profile-icon-member-login-vector-isolated-png-image_1978396.jpg" alt="User Profile"></a>
+            <div id="welcome-section" style="display: none; align-items: center; gap: 15px;">
+                <span id="welcome-message"></span><button id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (No Changes) -->
+    <div class="container">
+        <div class="text-section">
+            <div class="title">Visual Skin Check-up</div>
+            <p class="description">
+                This tool provides a quick, AI-powered visual snapshot of your skin. It helps identify visible concerns for awareness. For the best results, this analysis will be combined with the info you provided in the previous step.
+            </p>
+            <div class="steps">
+                <ul>
+                    <li><strong>Step 1:</strong> Allow camera access.</li>
+                    <li><strong>Step 2:</strong> Center your face in the frame in a well-lit area.</li>
+                    <li><strong>Step 3:</strong> Capture a clear photo.</li>
+                    <li><strong>Step 4:</strong> Get your visual skin report.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="camera-section">
+            <div class="camera-frame">
+                <video id="videoElement" autoplay playsinline></video>
+                <div class="face-guide"></div>
+                <canvas id="canvasElement"></canvas>
+                <img id="capturedImage" alt="Your Captured Image">
+            </div>
+            <div class="controls-container">
+                <div id="userInfoMessage"></div>
+                <button id="cameraButton" class="btn btn-primary">Enable Camera</button>
+                <button id="analyzeButton" class="btn btn-primary" disabled>
+                    <span class="btn-text">Analyze My Skin</span>
+                    <div class="loader"></div>
+                </button>
+                <a href="fill-your-info.html" class="btn btn-secondary">Edit My Info</a>
+                <div class="terms-container">
+                    <input type="checkbox" id="termsCheckbox"><label for="termsCheckbox">I agree to the Terms of Use.</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- **[تعديل بالكامل]** كود الجافاسكريبت الموثوق والذكي -->
+    <!-- ================================================================= -->
+    <script src="auth.js"></script> <!-- تأكد من وجود هذا الملف للتعامل مع الهيدر -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                alert('You must be logged in to access this page. Redirecting...');
+                window.location.href = 'login.html';
+                return;
+            }
+            // استدعاء الدالة الجديدة لتحميل البيانات بذكاء
+            loadUserInfoStatus();
+        });
+
+        // DOM Elements
+        const video = document.getElementById('videoElement');
+        const canvas = document.getElementById('canvasElement');
+        const capturedImageDisplay = document.getElementById('capturedImage');
+        const cameraButton = document.getElementById('cameraButton');
+        const analyzeButton = document.getElementById('analyzeButton');
+        const termsCheckbox = document.getElementById('termsCheckbox');
+        const userInfoMessage = document.getElementById('userInfoMessage');
+        const analyzeBtnText = analyzeButton.querySelector('.btn-text');
+        const loader = analyzeButton.querySelector('.loader');
+
+        let stream = null;
+        let isPhotoTaken = false;
+
+        // **[معدل بالكامل]** دالة تحميل البيانات الذكية
+        async function loadUserInfoStatus() {
+            const userInfoMessage = document.getElementById('userInfoMessage');
+            userInfoMessage.textContent = 'Checking your info...';
+            userInfoMessage.style.color = '#666';
+
+            // 1. تحقق من sessionStorage أولاً (للسرعة)
+            let userInfo = sessionStorage.getItem('skinRoutineInfo');
+
+            if (userInfo) {
+                console.log('User info found in sessionStorage.');
+                userInfoMessage.textContent = "✓ Your info is ready!";
+                userInfoMessage.style.color = 'green';
+                return; // الخروج من الدالة لأن البيانات موجودة
+            }
+            
+            // 2. إذا لم تكن موجودة، حاول جلبها من الخادم
+            console.log('User info not in session, fetching from server...');
+            try {
+                const response = await fetch(`${window.location.origin}/get-analysis`, {
+                    headers: { 'Authorization': `Bearer ${localStorage.getItem('authToken')}` }
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    if (result.success && result.data) {
+                        // نجحنا! احفظ البيانات في sessionStorage للاستخدام المستقبلي
+                        sessionStorage.setItem('skinRoutineInfo', JSON.stringify(result.data));
+                        userInfoMessage.textContent = "✓ Your info is ready!";
+                        userInfoMessage.style.color = 'green';
+                    } else {
+                        // الخادم استجاب ولكن لم يجد بيانات
+                        throw new Error('No data found on server.');
+                    }
+                } else {
+                     // الخادم أرجع خطأ (مثل 404)
+                     throw new Error('No data found on server.');
+                }
+            } catch (error) {
+                // فشل الجلب أو لم يتم العثور على بيانات
+                console.log(error.message);
+                userInfoMessage.textContent = "❗ Action needed: Please fill 'My Info' for analysis.";
+                userInfoMessage.style.color = 'blueviolet';
+            }
+        }
+
+        async function startCamera() {
+            // ... (لا تغيير في هذا الجزء)
+            try {
+                if (stream) { stream.getTracks().forEach(track => track.stop()); }
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+                video.style.display = 'block';
+                capturedImageDisplay.style.display = 'none';
+                isPhotoTaken = false;
+                cameraButton.textContent = 'Capture Photo';
+                cameraButton.onclick = capturePhoto;
+                updateAnalyzeButtonState();
+            } catch (error) {
+                alert("Could not access the camera. Please check permissions.");
+            }
+        }
+
+        function capturePhoto() {
+            // ... (لا تغيير في هذا الجزء)
+            if (!stream) return;
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imageDataURL = canvas.toDataURL('image/jpeg', 0.9);
+            sessionStorage.setItem('capturedImage', imageDataURL);
+            video.style.display = 'none';
+            capturedImageDisplay.src = imageDataURL;
+            capturedImageDisplay.style.display = 'block';
+            stream.getTracks().forEach(track => track.stop());
+            isPhotoTaken = true;
+            cameraButton.textContent = 'Retake Photo';
+            cameraButton.onclick = startCamera;
+            updateAnalyzeButtonState();
+        }
+
+        function updateAnalyzeButtonState() {
+            analyzeButton.disabled = !(isPhotoTaken && termsCheckbox.checked);
+        }
+
+        // **[محسن]** معالج التحليل مع رسائل خطأ أفضل
+        async function handleAnalysis() {
+            if (analyzeButton.disabled) return;
+            
+            // تحقق أخير من وجود البيانات قبل الإرسال
+            if (!sessionStorage.getItem('skinRoutineInfo')) {
+                alert("Your information form is not complete. Please click 'Edit My Info' to fill it out before analysis.");
+                return;
+            }
+
+            analyzeButton.disabled = true;
+            analyzeBtnText.style.display = 'none';
+            loader.style.display = 'block';
+            
+            try {
+                const token = localStorage.getItem('authToken');
+                const imageDataURL = sessionStorage.getItem('capturedImage');
+                const response = await fetch(`${window.location.origin}/analyze-image`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ imageDataURL })
+                });
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    sessionStorage.setItem('analysisResult', JSON.stringify(result.data));
+                    window.location.href = 'analysis-result.html';
+                } else {
+                    // إظهار رسالة الخطأ المحددة من الخادم
+                    throw new Error(result.message || 'Analysis failed on the server.');
+                }
+            } catch (error) {
+                alert(`An error occurred: ${error.message}`);
+                // إعادة الزر إلى حالته الطبيعية عند حدوث خطأ
+                analyzeButton.disabled = false;
+                analyzeBtnText.style.display = 'block';
+                loader.style.display = 'none';
+            }
+        }
+
+        // Event Listeners
+        cameraButton.onclick = startCamera;
+        analyzeButton.onclick = handleAnalysis;
+        termsCheckbox.addEventListener('change', updateAnalyzeButtonState);
+    </script>
+</body>
+</html>

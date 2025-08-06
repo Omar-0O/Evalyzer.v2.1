@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Challenge: Building Evalyzer - Eva Cosmetics</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap" rel="stylesheet">
+     <link rel="icon" href="/images/evalyzer_icon_only-removebg-preview.png" type="image/x-icon" />
+
+    <style>
+        body { margin: 0; font-family: 'Roboto', sans-serif; background-color: #C3D5CC; display: flex; flex-direction: column; min-height: 100vh; align-items: center; line-height: 1.7; }
+        .header { background-color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; height: 80px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); flex-wrap: wrap; width: 100%; box-sizing: border-box; }
+        .logo img { width: 80px; height: auto; }
+        .header-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .header-links a { color: #222; text-decoration: none; border-radius: 12px; padding: 10px 16px; font-weight: 500; transition: all 0.3s ease; }
+        .header-links a:hover { background-color: blueviolet; color: white; }
+        .header-links a.active-link { background-color: #f0eafa; color: blueviolet; font-weight: bold; }
+        .login-btn { display: inline-block; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; transition: transform 0.3s ease-in-out; }
+        .login-btn img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .login-btn:hover { transform: scale(1.1); }
+        .content-container { background: white; padding: 40px; border-radius: 15px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); width: 90%; max-width: 800px; margin-top: 40px; margin-bottom: 40px; }
+        .content-container h2 { text-align: center; color: #333; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid blueviolet; font-size: 1.8em; }
+        .content-section { margin-bottom: 30px; }
+        .content-section h3 { font-size: 1.4em; color: #333; margin-bottom: 15px; border-left: 4px solid blueviolet; padding-left: 10px; }
+        .content-section .challenge-point { font-weight: bold; color: #5045c2; display: block; margin-top: 15px; margin-bottom: 5px; }
+        .content-section p { font-size: 1.05em; color: #555; margin-bottom: 15px; }
+        .content-section ul { list-style: disc; margin-left: 20px; padding-left: 0; }
+        .content-section li { margin-bottom: 10px; font-size: 1.05em; color: #555; }
+        .content-image { display: block; max-width: 100%; height: auto; margin: 20px 0; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .highlight { color: blueviolet; font-weight: bold; }
+        .footer { background-color: #2c3e50; padding: 20px 50px; display: flex; justify-content: center; align-items: center; width: 100%; box-sizing: border-box; margin-top: auto; }
+        .footer-container { width: 100%; max-width: 1200px; display: flex; justify-content: space-between; align-items: center; }
+        .footer-logo img { width: 150px; height: 150px; }
+        .footer-links { display: flex; gap: 20px; }
+        .footer-links a { color: #ffffff; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        .footer-links a:hover { color: #a76fd9; }
+        .wheel-and-hamster { --dur: 1s; position: relative; width: 12em; height: 12em; font-size: 14px; }
+        .wheel, .hamster, .hamster div, .spoke { position: absolute; }
+        .wheel, .spoke { border-radius: 50%; top: 0; left: 0; width: 100%; height: 100%; }
+        .wheel { background: radial-gradient(100% 100% at center,hsla(0,0%,60%,0) 47.8%,hsl(0,0%,60%) 48%); z-index: 2; }
+        .hamster { animation: hamster var(--dur) ease-in-out infinite; top: 50%; left: calc(50% - 3.5em); width: 7em; height: 3.75em; transform: rotate(4deg) translate(-0.8em,1.85em); transform-origin: 50% 0; z-index: 1; }
+        .spoke { animation: spoke var(--dur) linear infinite; background: radial-gradient(100% 100% at center,hsl(0,0%,60%) 4.8%,hsla(0,0%,60%,0) 5%), linear-gradient(hsla(0,0%,55%,0) 46.9%,hsl(0,0%,65%) 47% 52.9%,hsla(0,0%,65%,0) 53%) 50% 50% / 99% 99% no-repeat; }
+        @keyframes hamster { from, to { transform: rotate(4deg) translate(-0.8em,1.85em); } 50% { transform: rotate(0) translate(-0.8em,1.85em); } }
+        @keyframes spoke { from { transform: rotate(0); } to { transform: rotate(-1turn); } }
+    </style>
+</head>
+<body>
+
+    <!-- ======================= تم تعديل الهيدر هنا ======================= -->
+    <div class="header">
+        <div class="logo">
+            <a href="index.html"><img src="images/EvaLogo.png" alt="Logo"></a>
+        </div>
+        <div class="header-links">
+            <a href="index.html">Home</a>
+            <a href="About.html">About Eva</a>
+            <a href="Enalyze-my-skin.html">Analyze</a>
+            <a href="challange.html" class="active-link">Our Challenge</a>
+            <a href="Sustainability.html">Sustainability</a>
+        </div>
+        <!-- الهيكل الديناميكي للمستخدم (لا تلمسه) -->
+        <div id="user-container" class="login-container">
+            <a href="login.html" id="login-btn" class="login-btn">
+                <img src="images/pngtree-avatar-icon-profile-icon-member-login-vector-isolated-png-image_1978396.jpg" alt="User Profile">
+            </a>
+            <div id="welcome-section" style="display: none; align-items: center; gap: 15px;">
+                <span id="welcome-message" style="font-weight: bold; color: #333; font-size: 16px;"></span>
+                <button id="logout-btn" style="padding: 8px 12px; border: none; background-color: blueviolet; color: white; border-radius: 8px; cursor: pointer; font-weight: bold;">Logout</button>
+            </div>
+        </div>
+    </div>
+    <!-- ===================== نهاية تعديل الهيدر ===================== -->
+
+    <!-- Main Content Area (محتوى الصفحة الأصلي لم يتغير) -->
+    <div class="content-container">
+        <h2>Our Challenge: Innovating Your Beauty Journey</h2>
+        <div class="content-section">
+            <h3>The Ambitious Goal of Evalyzer</h3>
+            <p>Building the <strong class="highlight">Evalyzer app</strong> represents an exciting challenge: to move beyond generic beauty advice and offer truly personalized, science-backed recommendations for Eva products. Our goal is to create a seamless, intelligent tool that understands your unique skin and hair needs and guides you effectively.</p>
+            <p>This involves tackling several complex areas where technology meets the nuances of beauty and individual biology.</p>
+        </div>
+        <div class="content-section">
+            <h3>Navigating Technical Complexities</h3>
+            <p>Creating a smooth and accurate experience requires overcoming significant technical hurdles:</p>
+            <span class="challenge-point">Accurate AI Analysis from Images:</span>
+            <p>Teaching an AI to reliably analyze skin conditions (like acne levels, radiance, dryness, etc.) or hair characteristics from a simple webcam photo is incredibly challenging. Factors like lighting variations, camera quality, angles, and different skin tones can heavily influence results. Developing or fine-tuning robust models that perform consistently requires extensive data and advanced Machine Learning expertise.</p>
+            <span class="challenge-point">Building a Smart Recommendation Engine:</span>
+            <p>It's not enough to just analyze the image. We need to translate those findings, along with user-provided data (like age, sensitivities, concerns), into meaningful product recommendations. This requires building a sophisticated logic or engine that understands:</p>
+            <ul>
+                <li>Which Eva products address which specific conditions.</li>
+                <li>How different products interact.</li>
+                <li>Which ingredients might conflict or cause sensitivities.</li>
+                <li>How to prioritize recommendations for a coherent routine.</li>
+            </ul>
+            <span class="challenge-point">Integrating Real-Time Data (Future Goal):</span>
+            <p>Ideally, we want to connect Evalyzer with real-time product information, like inventory levels (online vs. in-store) and potentially even local availability. Integrating reliably with various data sources (Eva's e-commerce, possibly retail partners) is a complex integration challenge we aim to address progressively.</p>
+             <img src="https://via.placeholder.com/720x250/ADD8E6/000000?text=Complex+AI+and+Data+Integration" alt="Diagram showing AI, user data, product data feeding into recommendations" class="content-image">
+        </div>
+        <div class="content-section">
+            <h3>Ensuring a Trustworthy User Experience</h3>
+            <p>Technology aside, building user trust and providing a great experience is paramount:</p>
+            <span class="challenge-point">Simplicity and Clarity:</span>
+            <p>Presenting complex analysis results and product routines in a way that is easy to understand and not overwhelming is crucial. The user interface (UI) and user experience (UX) design need careful thought.</p>
+             <span class="challenge-point">Managing Expectations:</span>
+            <p>AI analysis, especially from webcam images, isn't perfect and isn't a substitute for professional dermatological advice. We need to communicate the capabilities and limitations of the tool clearly to manage user expectations effectively.</p>
+             <span class="challenge-point">Data Privacy and Security:</span>
+            <p>Handling user images and potentially sensitive personal data requires robust privacy policies and secure technical implementation to build and maintain user trust.</p>
+        </div>
+        <div class="content-section">
+            <h3>Continuous Improvement and Future Vision</h3>
+            <p>Evalyzer is not a one-time project but an ongoing effort. We are constantly facing the challenge of:</p>
+             <ul>
+                 <li>Keeping the AI models updated and improving their accuracy.</li>
+                 <li>Expanding the product database and recommendation logic.</li>
+                 <li>Adding new features based on user feedback and technological advancements (like enhanced sustainability information, tracking progress over time, etc.).</li>
+                 <li>Ensuring the app remains performant, reliable, and accessible across different devices.</li>
+            </ul>
+            <p>We embrace these challenges because we believe in the power of personalized, data-driven guidance to transform your beauty routine. Your feedback throughout this journey is invaluable as we continue to build and refine the Evalyzer experience.</p>
+        </div>
+    </div>
+
+  
+
+    <!-- ======================= استدعاء الملف المشترك هنا ======================= -->
+    <script src="auth.js"></script>
+    <!-- ===================================================================== -->
+
+</body>
+</html>
